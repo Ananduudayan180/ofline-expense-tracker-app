@@ -9,11 +9,9 @@ import '../../../../core/currency/currency_provider.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../providers/expense_providers.dart';
 import '../widgets/category_distribution_bar.dart';
-import '../widgets/currency_picker_button.dart';
 import '../widgets/hero_monthly_card.dart';
 import '../widgets/metric_tile.dart';
 import 'expense_bottom_sheet.dart';
-import '../widgets/theme_toggle_button.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -41,12 +39,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           'Expense Tracker',
           style: typography.headlineMd.copyWith(fontWeight: FontWeight.w700),
         ),
-        actions: [
-          const CurrencyPickerButton(),
-          const SizedBox(width: AppDimens.spaceSm),
-          const ThemeToggleButton(),
-          const SizedBox(width: AppDimens.spaceSm),
-        ],
       ),
       body: expensesAsync.when(
         loading: () =>

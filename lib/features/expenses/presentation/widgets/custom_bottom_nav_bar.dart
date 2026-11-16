@@ -54,6 +54,13 @@ class CustomBottomNavBar extends StatelessWidget {
             isActive: currentIndex == 1,
             onTap: () => onTabSelected(1),
           ),
+          _NavBarItem(
+            icon: Icons.settings_outlined,
+            activeIcon: Icons.settings_rounded,
+            label: 'Settings',
+            isActive: currentIndex == 2,
+            onTap: () => onTabSelected(2),
+          ),
         ],
       ),
     );

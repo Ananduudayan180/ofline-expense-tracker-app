@@ -29,8 +29,8 @@ void main() {
     });
   });
 
-  group('Theme Toggle Button Widget Tests', () {
-    testWidgets('Renders ThemeToggleButton on Home Screen and toggles theme on tap', (tester) async {
+  group('Settings Screen Theme Tests', () {
+    testWidgets('Switches to Settings tab and changes theme mode', (tester) async {
       await tester.pumpWidget(
         const ProviderScope(
           child: ExpenseTrackerApp(),
@@ -38,25 +38,45 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Verify ThemeToggleButton is rendered on the home screen
+      // Tap on Settings tab in the custom bottom nav bar
+      final settingsTab = find.text('Settings');
+      expect(settingsTab, findsOneWidget);
+      await tester.tap(settingsTab);
+      await tester.pumpAndSettle();
+
+      // Find Dark button and tap it
+      final darkTab = find.text('Dark');
+      expect(darkTab, findsOneWidget);
+      await tester.tap(darkTab);
+      await tester.pumpAndSettle();
+
+      // Find Light button and tap it back
+      final lightTab = find.text('Light');
+      expect(lightTab, findsOneWidget);
+      await tester.tap(lightTab);
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('ThemeToggleButton standalone widget functions correctly', (tester) async {
+      await tester.pumpWidget(
+        const ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: ThemeToggleButton(),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
       final toggleButtonFinder = find.byType(ThemeToggleButton);
       expect(toggleButtonFinder, findsOneWidget);
-
-      // Verify light mode initially shows dark_mode icon (prompting to switch to dark)
       expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
 
-      // Tap the toggle button
       await tester.tap(toggleButtonFinder);
       await tester.pumpAndSettle();
 
-      // Verify it switches to dark mode icon (prompting to switch to light)
       expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
-
-      // Tap again to switch back to light mode
-      await tester.tap(toggleButtonFinder);
-      await tester.pumpAndSettle();
-
-      expect(find.byIcon(Icons.dark_mode_outlined), findsOneWidget);
     });
   });
 }

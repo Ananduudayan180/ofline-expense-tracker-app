@@ -7,16 +7,21 @@ import 'package:expense_tracker/core/utils/currency_formatter.dart';
 
 void main() {
   group('AppCurrency Entity & Locale Matching Tests', () {
-    test('Default currency is INR', () {
+    test('Default currency is INR with IN country code', () {
       expect(AppCurrency.defaultCurrency.code, 'INR');
       expect(AppCurrency.defaultCurrency.symbol, '₹');
+      expect(AppCurrency.defaultCurrency.countryCode, 'IN');
+      expect(AppCurrency.defaultCurrency.country, 'India');
+      expect(AppCurrency.defaultCurrency.flag, '🇮🇳');
     });
 
     test('AppCurrency.fromCode resolves supported currencies correctly', () {
       expect(AppCurrency.fromCode('USD').symbol, '\$');
+      expect(AppCurrency.fromCode('USD').countryCode, 'US');
       expect(AppCurrency.fromCode('EUR').symbol, '€');
       expect(AppCurrency.fromCode('GBP').symbol, '£');
       expect(AppCurrency.fromCode('AED').symbol, 'AED');
+      expect(AppCurrency.fromCode('AED').countryCode, 'AE');
       expect(AppCurrency.fromCode('SAR').symbol, 'SAR');
       expect(AppCurrency.fromCode('inr').symbol, '₹');
       expect(AppCurrency.fromCode(null).symbol, '₹');
@@ -57,6 +62,7 @@ void main() {
         code: 'USD',
         symbol: '\$',
         name: 'US Dollar',
+        countryCode: 'US',
         country: 'United States',
         flag: '🇺🇸',
       );
@@ -65,6 +71,7 @@ void main() {
       final state = container.read(currencyProvider);
 
       expect(state.currency.code, 'USD');
+      expect(state.currency.countryCode, 'US');
       expect(state.currency.symbol, '\$');
       expect(state.isAutoDetected, false);
       expect(CurrencyFormatter.currentSymbol, '\$');

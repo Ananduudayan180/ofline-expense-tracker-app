@@ -1,5 +1,4 @@
 import 'package:expense_tracker/features/expenses/presentation/widgets/category_details.dart';
-import 'package:expense_tracker/features/expenses/presentation/widgets/currency_picker_button.dart';
 import 'package:expense_tracker/features/expenses/presentation/widgets/donut_chart_card.dart';
 import 'package:expense_tracker/features/expenses/presentation/widgets/hero_spend_card.dart';
 import 'package:flutter/material.dart';
@@ -41,10 +40,6 @@ class StatisticsScreen extends ConsumerWidget {
           'Statistics',
           style: typography.headlineMd.copyWith(fontWeight: FontWeight.w700),
         ),
-        actions: [
-          const CurrencyPickerButton(),
-          const SizedBox(width: AppDimens.spaceSm),
-        ],
       ),
       body: ListView(
         physics: const BouncingScrollPhysics(),

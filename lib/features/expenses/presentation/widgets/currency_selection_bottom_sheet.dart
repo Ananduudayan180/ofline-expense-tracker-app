@@ -51,6 +51,7 @@ class _CurrencySelectionBottomSheetState
       return c.code.toLowerCase().contains(q) ||
           c.name.toLowerCase().contains(q) ||
           c.country.toLowerCase().contains(q) ||
+          c.countryCode.toLowerCase().contains(q) ||
           c.symbol.toLowerCase().contains(q);
     }).toList();
 

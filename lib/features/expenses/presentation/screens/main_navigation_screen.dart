@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../settings/presentation/screens/settings_screen.dart';
 import '../widgets/custom_bottom_nav_bar.dart';
 import 'home_screen.dart';
 import 'statistics_screen.dart';
@@ -15,7 +16,11 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [HomeScreen(), StatisticsScreen()];
+  final List<Widget> _screens = const [
+    HomeScreen(),
+    StatisticsScreen(),
+    SettingsScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {

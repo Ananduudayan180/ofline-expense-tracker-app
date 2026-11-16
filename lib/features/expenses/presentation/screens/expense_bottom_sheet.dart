@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/currency/currency_provider.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../domain/entities/expense.dart';
 import '../providers/expense_providers.dart';
@@ -176,6 +177,7 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
             colors: colors,
             expense: expense,
             isEditing: isEditing,
+            currencySymbol: ref.read(currencyProvider).currency.symbol,
           ),
         );
     } catch (_) {
@@ -211,8 +213,12 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
     required AppColorPalette colors,
     required Expense expense,
     required bool isEditing,
+    String? currencySymbol,
   }) {
-    final amountText = CurrencyFormatter.format(expense.amount);
+    final amountText = CurrencyFormatter.format(
+      expense.amount,
+      symbol: currencySymbol,
+    );
     final message = isEditing
         ? 'Updated • ${expense.category.label} ($amountText)'
         : 'Added • ${expense.category.label} ($amountText)';
@@ -255,6 +261,7 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
     final category = ref.watch(
       addExpenseNotifierProvider.select((s) => s.category),
     );
+    final currency = ref.watch(currencyProvider).currency;
     final notifier = ref.read(addExpenseNotifierProvider.notifier);
     final colors = context.colors;
     final typography = context.typography;
@@ -345,6 +352,7 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
             // Hero Amount Card
             BottomSheetHeroAmountCard(
               amountController: _amountController,
+              currencySymbol: currency.symbol,
               setAmountFromInput: notifier.setAmountFromInput,
               clearAmount: notifier.clearAmount,
             ),

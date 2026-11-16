@@ -1,6 +1,7 @@
 import 'package:expense_tracker/core/constants/app_dimens.dart';
 import 'package:expense_tracker/core/constants/app_colors.dart';
 import 'package:expense_tracker/core/constants/app_typography.dart';
+import 'package:expense_tracker/core/currency/currency_provider.dart';
 import 'package:expense_tracker/core/utils/currency_formatter.dart';
 import 'package:expense_tracker/features/expenses/presentation/providers/expense_providers.dart';
 import 'package:expense_tracker/features/expenses/domain/entities/period_stats.dart';
@@ -13,6 +14,7 @@ class HeroSpendCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final stats = ref.watch(periodStatsProvider);
+    final currency = ref.watch(currencyProvider).currency;
     final periodTitle = switch (stats.period) {
       StatsPeriod.daily => 'Today',
       StatsPeriod.weekly => 'This Week',
@@ -78,7 +80,10 @@ class HeroSpendCard extends ConsumerWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            CurrencyFormatter.format(stats.totalAmount),
+            CurrencyFormatter.format(
+              stats.totalAmount,
+              symbol: currency.symbol,
+            ),
             style: typography.numericHero.copyWith(
               color: colors.onPrimary,
               fontWeight: FontWeight.w800,

@@ -13,6 +13,7 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
   final void Function(String) setAmountFromInput;
   final VoidCallback clearAmount;
   final VoidCallback? onResetAmountHint;
+  final String? currencySymbol;
 
   const BottomSheetHeroAmountCard({
     super.key,
@@ -21,6 +22,7 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
     required this.setAmountFromInput,
     required this.clearAmount,
     this.onResetAmountHint,
+    this.currencySymbol,
   });
 
   void _syncAmountText(String text) {
@@ -77,7 +79,7 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text(
-                    CurrencyFormatter.defaultSymbol,
+                    currencySymbol ?? CurrencyFormatter.currentSymbol,
                     style: typography.numericHero.copyWith(
                       color: colors.textMuted,
                     ),

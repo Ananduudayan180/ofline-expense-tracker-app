@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/currency/currency_provider.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../domain/entities/expense.dart';
 
-class TransactionListTile extends StatelessWidget {
+class TransactionListTile extends ConsumerWidget {
   final Expense expense;
   final VoidCallback? onTap;
   final VoidCallback? onDelete;
@@ -21,9 +24,10 @@ class TransactionListTile extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final typography = context.typography;
+    final currency = ref.watch(currencyProvider).currency;
 
     return Dismissible(
       key: Key(expense.id),
@@ -77,11 +81,7 @@ class TransactionListTile extends StatelessWidget {
                   color: colors.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  expense.category.icon,
-                  size: 22,
-                  color: colors.ink,
-                ),
+                child: Icon(expense.category.icon, size: 22, color: colors.ink),
               ),
               const SizedBox(width: AppDimens.spaceMd),
 
@@ -116,7 +116,7 @@ class TransactionListTile extends StatelessWidget {
 
               // Amount
               Text(
-                '-${CurrencyFormatter.format(expense.amount)}',
+                '-${CurrencyFormatter.format(expense.amount, symbol: currency.symbol)}',
                 style: typography.titleSm.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colors.ink,

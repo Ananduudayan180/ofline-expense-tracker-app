@@ -1,6 +1,7 @@
 import 'package:expense_tracker/core/constants/app_colors.dart';
 import 'package:expense_tracker/core/constants/app_dimens.dart';
 import 'package:expense_tracker/core/constants/app_typography.dart';
+import 'package:expense_tracker/core/currency/currency_provider.dart';
 import 'package:expense_tracker/core/utils/currency_formatter.dart';
 import 'package:expense_tracker/features/expenses/presentation/providers/expense_providers.dart';
 import 'package:flutter/widgets.dart';
@@ -14,6 +15,7 @@ class CategoryDetails extends ConsumerWidget {
     final colors = context.colors;
     final typography = context.typography;
     final stats = ref.watch(periodStatsProvider);
+    final currency = ref.watch(currencyProvider).currency;
     return Container(
       padding: const EdgeInsets.all(AppDimens.spaceLg),
       decoration: BoxDecoration(
@@ -103,7 +105,10 @@ class CategoryDetails extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        CurrencyFormatter.format(item.amount),
+                        CurrencyFormatter.format(
+                          item.amount,
+                          symbol: currency.symbol,
+                        ),
                         style: typography.titleSm.copyWith(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,

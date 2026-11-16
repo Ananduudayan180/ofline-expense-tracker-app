@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utils/currency_formatter.dart';
@@ -9,12 +11,14 @@ class DonutChartWidget extends StatefulWidget {
   final List<CategoryBreakdown> breakdowns;
   final double totalAmount;
   final String periodLabel;
+  final String? currencySymbol;
 
   const DonutChartWidget({
     super.key,
     required this.breakdowns,
     required this.totalAmount,
     required this.periodLabel,
+    this.currencySymbol,
   });
 
   @override
@@ -98,7 +102,10 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
               ),
               const SizedBox(height: 2),
               Text(
-                CurrencyFormatter.formatCompact(widget.totalAmount),
+                CurrencyFormatter.formatCompact(
+                  widget.totalAmount,
+                  symbol: widget.currencySymbol,
+                ),
                 style: typography.headlineMd.copyWith(
                   fontWeight: FontWeight.w800,
                   color: colors.ink,
@@ -154,7 +161,8 @@ class _DonutChartPainter extends CustomPainter {
     double startAngle = -math.pi / 2; // Start from top 12 o'clock
 
     for (final item in activeItems) {
-      final sweepAngle = (item.percentage / 100.0) * (2 * math.pi) * animationProgress;
+      final sweepAngle =
+          (item.percentage / 100.0) * (2 * math.pi) * animationProgress;
 
       if (sweepAngle > 0.01) {
         final paint = Paint()

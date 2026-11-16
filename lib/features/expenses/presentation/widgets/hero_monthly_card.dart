@@ -11,6 +11,7 @@ class HeroMonthlyCard extends StatelessWidget {
   final double percentageChange;
   final double previousAmount;
   final SpendingTrend? spendingTrend;
+  final String? currencySymbol;
 
   const HeroMonthlyCard({
     super.key,
@@ -18,6 +19,7 @@ class HeroMonthlyCard extends StatelessWidget {
     this.percentageChange = 0.0,
     this.previousAmount = 0.0,
     this.spendingTrend,
+    this.currencySymbol,
   });
 
   SpendingTrend get resolvedTrend {
@@ -116,7 +118,10 @@ class HeroMonthlyCard extends StatelessWidget {
                   ),
                   const SizedBox(height: AppDimens.spaceSm),
                   Text(
-                    CurrencyFormatter.format(totalAmount),
+                    CurrencyFormatter.format(
+                      totalAmount,
+                      symbol: currencySymbol,
+                    ),
                     style: typography.displayHeroMobile.copyWith(
                       color: colors.onPrimary,
                       fontWeight: FontWeight.w800,
@@ -138,7 +143,7 @@ class HeroMonthlyCard extends StatelessWidget {
                       ),
                       const SizedBox(width: AppDimens.spaceSm),
                       Text(
-                        'vs. last month (${CurrencyFormatter.format(previousAmount)})',
+                        'vs. last month (${CurrencyFormatter.format(previousAmount, symbol: currencySymbol)})',
                         style: typography.labelSm.copyWith(
                           color: colors.onPrimary.withValues(alpha: 0.75),
                         ),

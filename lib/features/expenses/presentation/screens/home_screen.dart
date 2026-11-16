@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/currency/currency_provider.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../providers/expense_providers.dart';
 import '../widgets/category_distribution_bar.dart';
+import '../widgets/currency_picker_button.dart';
 import '../widgets/hero_monthly_card.dart';
 import '../widgets/metric_tile.dart';
 import 'expense_bottom_sheet.dart';
@@ -28,6 +30,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final expensesAsync = ref.watch(expenseListProvider);
     final monthStats = ref.watch(currentMonthStatsProvider);
     final todayStats = ref.watch(todayStatsProvider);
+    final currency = ref.watch(currencyProvider).currency;
     final colors = context.colors;
     final typography = context.typography;
 
@@ -39,6 +42,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           style: typography.headlineMd.copyWith(fontWeight: FontWeight.w700),
         ),
         actions: [
+          const CurrencyPickerButton(),
+          const SizedBox(width: AppDimens.spaceSm),
           const ThemeToggleButton(),
           const SizedBox(width: AppDimens.spaceSm),
         ],
@@ -78,6 +83,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       percentageChange: monthStats.percentageChangeFromPrevious,
                       previousAmount: monthStats.previousPeriodAmount,
                       spendingTrend: monthStats.spendingTrend,
+                      currencySymbol: currency.symbol,
                     ),
                     const SizedBox(height: AppDimens.spaceMd),
 
@@ -87,7 +93,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         Expanded(
                           child: MetricTile(
                             label: "Today's spending",
-                            value: CurrencyFormatter.format(todayStats.total),
+                            value: CurrencyFormatter.format(
+                              todayStats.total,
+                              symbol: currency.symbol,
+                            ),
                             subtitle: '${todayStats.count} expenses today',
                             icon: Icons.receipt_long_outlined,
                           ),
@@ -98,7 +107,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             label: 'Transactions',
                             value: '${monthStats.count} items',
                             subtitle:
-                                'Avg. ${CurrencyFormatter.format(monthStats.averageAmount)} / tx',
+                                'Avg. ${CurrencyFormatter.format(monthStats.averageAmount, symbol: currency.symbol)} / tx',
                             icon: Icons.payments_outlined,
                           ),
                         ),

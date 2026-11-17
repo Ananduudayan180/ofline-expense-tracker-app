@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/database/hive_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/settings/presentation/providers/theme_provider.dart';
-import 'features/expenses/presentation/screens/main_navigation_screen.dart';
+import 'features/navigation/presentation/screens/main_navigation_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

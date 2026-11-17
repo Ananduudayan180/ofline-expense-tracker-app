@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/app_colors.dart';
-import '../../../settings/presentation/screens/settings_screen.dart';
+import 'package:expense_tracker/core/constants/app_colors.dart';
+import 'package:expense_tracker/features/settings/presentation/screens/settings_screen.dart';
+
 import '../widgets/custom_bottom_nav_bar.dart';
-import 'home_screen.dart';
-import '../../../statistics/presentation/screens/statistics_screen.dart';
+
+import 'package:expense_tracker/features/expenses/presentation/screens/home_screen.dart';
+import 'package:expense_tracker/features/statistics/presentation/screens/statistics_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});

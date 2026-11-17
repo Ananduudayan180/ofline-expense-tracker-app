@@ -66,8 +66,8 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
     final typography = context.typography;
 
     return SizedBox(
-      width: 210,
-      height: 210,
+      width: 220,
+      height: 220,
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -75,7 +75,7 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
             animation: _animation,
             builder: (context, child) {
               return CustomPaint(
-                size: const Size(210, 210),
+                size: const Size(220, 220),
                 painter: _DonutChartPainter(
                   breakdowns: widget.breakdowns,
                   animationProgress: _animation.value,
@@ -84,6 +84,9 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
                     for (final b in widget.breakdowns)
                       b.category.type: b.category.getEffectiveColor(context),
                   },
+                  textColor: colors.ink,
+                  cardBgColor: colors.surfaceCard,
+                  isDark: colors.isDark,
                 ),
               );
             },
@@ -93,7 +96,7 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
               ? Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 28),
                   child: Text(
-                    'Add your first expense\nto see your breakdown',
+                    'Log 1 expense\nto see this fill',
                     textAlign: TextAlign.center,
                     style: typography.labelSm.copyWith(
                       color: colors.textMuted,
@@ -146,52 +149,137 @@ class _DonutChartPainter extends CustomPainter {
   final double animationProgress;
   final Color trackColor;
   final Map<dynamic, Color> categoryColors;
+  final Color textColor;
+  final Color cardBgColor;
+  final bool isDark;
 
   _DonutChartPainter({
     required this.breakdowns,
     required this.animationProgress,
     required this.trackColor,
     required this.categoryColors,
+    required this.textColor,
+    required this.cardBgColor,
+    required this.isDark,
   });
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
-    const strokeWidth = 18.0;
+    // Thicker, cleaner flat donut ring matching image
+    const strokeWidth = 34.0;
     final radius = (size.width - strokeWidth) / 2;
 
-    final bgPaint = Paint()
-      ..color = trackColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth;
-
-    // Background circle track
-    canvas.drawCircle(center, radius, bgPaint);
-
     final activeItems = breakdowns.where((b) => b.percentage > 0).toList();
-    if (activeItems.isEmpty) return;
 
-    double startAngle = -math.pi / 2; // Start from top 12 o'clock
+    // If no data, draw clean subtle track ring
+    if (activeItems.isEmpty) {
+      final bgPaint = Paint()
+        ..color = trackColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth;
+      canvas.drawCircle(center, radius, bgPaint);
+      return;
+    }
 
+    double startAngle = -math.pi / 2; // Start from top (12 o'clock)
+
+    final rect = Rect.fromCircle(center: center, radius: radius);
+
+    // 1. Draw segment arcs (butt cap for flat, clean sector joins)
     for (final item in activeItems) {
       final sweepAngle =
           (item.percentage / 100.0) * (2 * math.pi) * animationProgress;
 
-      if (sweepAngle > 0.01) {
-        final paint = Paint()
+      if (sweepAngle > 0.001) {
+        final arcPaint = Paint()
           ..color = categoryColors[item.category.type] ?? item.category.color
           ..style = PaintingStyle.stroke
-          ..strokeCap = StrokeCap.round
+          ..strokeCap = StrokeCap.butt
           ..strokeWidth = strokeWidth;
 
-        final rect = Rect.fromCircle(center: center, radius: radius);
-        // Add tiny gap
-        const gap = 0.05;
-        final actualSweep = math.max(0.01, sweepAngle - gap);
-
-        canvas.drawArc(rect, startAngle + gap / 2, actualSweep, false, paint);
+        canvas.drawArc(rect, startAngle, sweepAngle, false, arcPaint);
       }
       startAngle += sweepAngle;
+    }
+
+    // 2. Draw crisp divider lines between segments (like the image) if multiple segments
+    if (activeItems.length > 1 && animationProgress > 0.8) {
+      final dividerPaint = Paint()
+        ..color = cardBgColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0;
+
+      final innerR = radius - strokeWidth / 2;
+      final outerR = radius + strokeWidth / 2;
+
+      double divAngle = -math.pi / 2;
+      for (final item in activeItems) {
+        final sweepAngle =
+            (item.percentage / 100.0) * (2 * math.pi) * animationProgress;
+
+        final p1 = Offset(
+          center.dx + innerR * math.cos(divAngle),
+          center.dy + innerR * math.sin(divAngle),
+        );
+        final p2 = Offset(
+          center.dx + outerR * math.cos(divAngle),
+          center.dy + outerR * math.sin(divAngle),
+        );
+        canvas.drawLine(p1, p2, dividerPaint);
+
+        divAngle += sweepAngle;
+      }
+    }
+
+    // 3. Draw percentage labels centered on segments (when segment is large enough >= 6%)
+    if (animationProgress > 0.6) {
+      double textStartAngle = -math.pi / 2;
+      for (final item in activeItems) {
+        final sweepAngle =
+            (item.percentage / 100.0) * (2 * math.pi) * animationProgress;
+
+        if (item.percentage >= 6.0) {
+          final midAngle = textStartAngle + sweepAngle / 2;
+          final labelCenter = Offset(
+            center.dx + radius * math.cos(midAngle),
+            center.dy + radius * math.sin(midAngle),
+          );
+
+          final segColor =
+              categoryColors[item.category.type] ?? item.category.color;
+          final luminance = segColor.computeLuminance();
+          // High contrast label color based on segment background brightness
+          final segTextColor = luminance > 0.55
+              ? const Color(0xFF1E211B)
+              : Colors.white;
+
+          final labelText = '${item.percentage.round()}%';
+          final textPainter = TextPainter(
+            text: TextSpan(
+              text: labelText,
+              style: TextStyle(
+                color: segTextColor.withValues(
+                  alpha: ((animationProgress - 0.6) / 0.4).clamp(0.0, 1.0),
+                ),
+                fontSize: 11.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.2,
+              ),
+            ),
+            textDirection: TextDirection.ltr,
+          )..layout();
+
+          textPainter.paint(
+            canvas,
+            Offset(
+              labelCenter.dx - textPainter.width / 2,
+              labelCenter.dy - textPainter.height / 2,
+            ),
+          );
+        }
+        textStartAngle += sweepAngle;
+      }
     }
   }
 
@@ -200,6 +288,9 @@ class _DonutChartPainter extends CustomPainter {
     return oldDelegate.animationProgress != animationProgress ||
         oldDelegate.breakdowns != breakdowns ||
         oldDelegate.trackColor != trackColor ||
-        oldDelegate.categoryColors != categoryColors;
+        oldDelegate.categoryColors != categoryColors ||
+        oldDelegate.textColor != textColor ||
+        oldDelegate.cardBgColor != cardBgColor ||
+        oldDelegate.isDark != isDark;
   }
 }

@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/utils/date_formatter.dart';
 import '../../domain/entities/period_stats.dart';
 import '../providers/expense_providers.dart';
 
@@ -17,21 +16,8 @@ class StatisticsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedPeriod = ref.watch(selectedStatsPeriodProvider);
-    final now = DateTime.now();
     final colors = context.colors;
     final typography = context.typography;
-    String periodSubtitle = '';
-    switch (selectedPeriod) {
-      case StatsPeriod.daily:
-        periodSubtitle = DateFormatter.formatFullDate(now);
-        break;
-      case StatsPeriod.weekly:
-        periodSubtitle = 'this week';
-        break;
-      case StatsPeriod.monthly:
-        periodSubtitle = DateFormatter.formatMonthYear(now);
-        break;
-    }
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -99,55 +85,6 @@ class StatisticsScreen extends ConsumerWidget {
 
           // Category Details Breakdown List
           const CategoryDetails(),
-          const SizedBox(height: AppDimens.spaceMd),
-
-          // Budget Pace on Target Anchor Card
-          Container(
-            padding: const EdgeInsets.all(AppDimens.spaceMd),
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: colors.primary,
-                  ),
-                  child: Icon(
-                    Icons.verified_outlined,
-                    size: 20,
-                    color: colors.onPrimary,
-                  ),
-                ),
-                const SizedBox(width: AppDimens.spaceSm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Budget Pace on Target',
-                        style: typography.labelMd.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colors.ink,
-                        ),
-                      ),
-                      Text(
-                        'You are on track with planned outgoings for $periodSubtitle.',
-                        style: typography.bodyMd.copyWith(
-                          fontSize: 12,
-                          color: colors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
           const SizedBox(height: 80),
         ],
       ),

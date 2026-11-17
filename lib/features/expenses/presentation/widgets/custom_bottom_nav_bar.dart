@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
@@ -19,47 +21,54 @@ class CustomBottomNavBar extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: colors.surfaceCard.withValues(alpha: 0.95),
+        color: colors.background,
         border: Border(
-          top: BorderSide(color: colors.borderSubtle, width: 1),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: colors.isDark ? 0.3 : 0.03),
-            offset: const Offset(0, -2),
-            blurRadius: 12,
+          top: BorderSide(
+            color: colors.borderSubtle.withValues(
+              alpha: colors.isDark ? 0.2 : 0.6,
+            ),
+            width: 1,
           ),
-        ],
+        ),
       ),
       padding: EdgeInsets.only(
-        left: AppDimens.margin,
-        right: AppDimens.margin,
-        top: AppDimens.spaceSm,
-        bottom: MediaQuery.paddingOf(context).bottom + AppDimens.spaceSm,
+        left: AppDimens.margin + 4,
+        right: AppDimens.margin + 4,
+        top: 10,
+        bottom: MediaQuery.paddingOf(context).bottom + 10,
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _NavBarItem(
-            icon: Icons.account_balance_wallet_outlined,
-            activeIcon: Icons.account_balance_wallet,
+            icon: Icons.home_outlined,
+            activeIcon: Icons.home_rounded,
             label: 'Home',
             isActive: currentIndex == 0,
-            onTap: () => onTabSelected(0),
+            onTap: () {
+              HapticFeedback.lightImpact();
+              onTabSelected(0);
+            },
           ),
           _NavBarItem(
             icon: Icons.pie_chart_outline_rounded,
             activeIcon: Icons.pie_chart_rounded,
             label: 'Statistics',
             isActive: currentIndex == 1,
-            onTap: () => onTabSelected(1),
+            onTap: () {
+              HapticFeedback.lightImpact();
+              onTabSelected(1);
+            },
           ),
           _NavBarItem(
-            icon: Icons.settings_outlined,
-            activeIcon: Icons.settings_rounded,
+            icon: Icons.settings,
+            activeIcon: Icons.settings,
             label: 'Settings',
             isActive: currentIndex == 2,
-            onTap: () => onTabSelected(2),
+            onTap: () {
+              HapticFeedback.lightImpact();
+              onTabSelected(2);
+            },
           ),
         ],
       ),
@@ -91,13 +100,12 @@ class _NavBarItem extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeInOut,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.spaceMd,
-          vertical: AppDimens.spaceSm,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeInOutCubic,
+        padding: EdgeInsets.symmetric(
+          horizontal: isActive ? 20 : 8,
+          vertical: 11,
         ),
-        constraints: const BoxConstraints(minWidth: 120, minHeight: 44),
         decoration: BoxDecoration(
           color: isActive ? colors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(AppDimens.radiusFull),
@@ -111,12 +119,12 @@ class _NavBarItem extends StatelessWidget {
               size: 20,
               color: isActive ? colors.onPrimary : colors.textMuted,
             ),
-            const SizedBox(width: AppDimens.spaceSm),
+            const SizedBox(width: 8),
             Text(
               label,
               style: typography.labelMd.copyWith(
                 color: isActive ? colors.onPrimary : colors.textMuted,
-                fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
+                fontWeight: isActive ? FontWeight.w800 : FontWeight.w600,
               ),
             ),
           ],

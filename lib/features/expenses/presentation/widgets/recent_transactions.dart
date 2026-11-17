@@ -2,7 +2,7 @@ import 'package:expense_tracker/core/constants/app_colors.dart';
 import 'package:expense_tracker/core/constants/app_dimens.dart';
 import 'package:expense_tracker/core/constants/app_typography.dart';
 import 'package:expense_tracker/features/expenses/domain/entities/expense.dart';
-import 'package:expense_tracker/features/expenses/presentation/providers/expense_providers.dart';
+import 'package:expense_tracker/features/expenses/presentation/providers/expense_list_providers.dart';
 import 'package:expense_tracker/features/expenses/presentation/screens/expense_bottom_sheet.dart';
 import 'package:expense_tracker/features/expenses/presentation/widgets/transaction_list_tile.dart';
 import 'package:flutter/material.dart';

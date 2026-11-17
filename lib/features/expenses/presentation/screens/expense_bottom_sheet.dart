@@ -10,7 +10,7 @@ import '../../../../core/constants/app_typography.dart';
 import '../../../../core/currency/currency_provider.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../domain/entities/expense.dart';
-import '../providers/expense_providers.dart';
+import '../providers/expense_list_providers.dart';
 import '../widgets/bottom_sheet_hero_amount_card.dart';
 import '../widgets/category_chip_grid.dart';
 import '../widgets/date_time_selector.dart';

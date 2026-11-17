@@ -5,7 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:expense_tracker/features/expenses/domain/entities/expense.dart';
 import 'package:expense_tracker/features/expenses/domain/entities/expense_category.dart';
 import 'package:expense_tracker/features/expenses/domain/repositories/expense_repository.dart';
-import 'package:expense_tracker/features/expenses/presentation/providers/expense_providers.dart';
+import 'package:expense_tracker/features/expenses/presentation/providers/expense_list_providers.dart';
+import 'package:expense_tracker/features/expenses/presentation/providers/stats_providers.dart';
 
 class MockExpenseRepository implements ExpenseRepository {
   List<Expense> expenses = [];
@@ -55,9 +56,7 @@ void main() {
       final repo = MockExpenseRepository([initialExpense]);
 
       final container = ProviderContainer(
-        overrides: [
-          expenseRepositoryProvider.overrideWithValue(repo),
-        ],
+        overrides: [expenseRepositoryProvider.overrideWithValue(repo)],
       );
       addTearDown(container.dispose);
 
@@ -98,7 +97,9 @@ void main() {
   });
 
   group('Edit Expense Bottom Sheet Widget Tests', () {
-    testWidgets('Does not have a Title field, shows warning when unedited', (tester) async {
+    testWidgets('Does not have a Title field, shows warning when unedited', (
+      tester,
+    ) async {
       final now = DateTime.now();
       final initialExpense = Expense(
         id: 'test_1',
@@ -112,13 +113,9 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [
-            expenseRepositoryProvider.overrideWithValue(repo),
-          ],
+          overrides: [expenseRepositoryProvider.overrideWithValue(repo)],
           child: MaterialApp(
-            home: Scaffold(
-              body: ExpenseBottomSheet(expense: initialExpense),
-            ),
+            home: Scaffold(body: ExpenseBottomSheet(expense: initialExpense)),
           ),
         ),
       );

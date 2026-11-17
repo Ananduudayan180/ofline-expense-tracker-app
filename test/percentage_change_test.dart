@@ -6,8 +6,8 @@ import 'package:expense_tracker/features/expenses/domain/entities/expense_catego
 import 'package:expense_tracker/features/expenses/domain/entities/period_stats.dart';
 import 'package:expense_tracker/features/expenses/domain/repositories/expense_repository.dart';
 import 'package:expense_tracker/features/expenses/presentation/providers/expense_list_providers.dart';
-import 'package:expense_tracker/features/expenses/presentation/providers/stats_providers.dart';
-import 'package:expense_tracker/features/expenses/presentation/widgets/hero_spend_card.dart';
+import 'package:expense_tracker/features/statistics/presentation/providers/stats_providers.dart';
+import 'package:expense_tracker/features/statistics/presentation/widgets/hero_spend_card.dart';
 import 'package:expense_tracker/features/expenses/presentation/widgets/hero_monthly_card.dart';
 
 class MockExpenseRepo implements ExpenseRepository {

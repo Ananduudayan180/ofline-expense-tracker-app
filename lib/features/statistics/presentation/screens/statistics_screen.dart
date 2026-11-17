@@ -1,13 +1,15 @@
-import 'package:expense_tracker/features/expenses/presentation/widgets/category_details.dart';
-import 'package:expense_tracker/features/expenses/presentation/widgets/donut_chart_card.dart';
-import 'package:expense_tracker/features/expenses/presentation/widgets/hero_spend_card.dart';
+import 'package:expense_tracker/features/statistics/presentation/widgets/category_details.dart';
+import 'package:expense_tracker/features/statistics/presentation/widgets/donut_chart_card.dart';
+import 'package:expense_tracker/features/statistics/presentation/widgets/hero_spend_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../domain/entities/period_stats.dart';
+
+import 'package:expense_tracker/features/expenses/domain/entities/period_stats.dart';
+
 import '../providers/stats_providers.dart';
 
 class StatisticsScreen extends ConsumerWidget {

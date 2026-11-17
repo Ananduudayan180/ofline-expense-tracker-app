@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/utils/currency_formatter.dart';
-import '../../domain/entities/period_stats.dart';
+
+import 'package:expense_tracker/features/expenses/domain/entities/period_stats.dart';
 
 class DonutChartWidget extends StatefulWidget {
   final List<CategoryBreakdown> breakdowns;

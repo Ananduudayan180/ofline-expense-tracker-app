@@ -4,7 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../settings/presentation/screens/settings_screen.dart';
 import '../widgets/custom_bottom_nav_bar.dart';
 import 'home_screen.dart';
-import 'statistics_screen.dart';
+import '../../../statistics/presentation/screens/statistics_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});

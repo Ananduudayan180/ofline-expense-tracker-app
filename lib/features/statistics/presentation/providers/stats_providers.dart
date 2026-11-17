@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../domain/entities/expense.dart';
-import '../../domain/entities/expense_category.dart';
-import '../../domain/entities/period_stats.dart';
-import 'expense_list_providers.dart';
+import 'package:expense_tracker/features/expenses/domain/entities/expense.dart';
+import 'package:expense_tracker/features/expenses/domain/entities/expense_category.dart';
+import 'package:expense_tracker/features/expenses/domain/entities/period_stats.dart';
+import 'package:expense_tracker/features/expenses/presentation/providers/expense_list_providers.dart';
 
 // Selected Stats Period Notifier (Daily, Weekly, Monthly)
 class SelectedStatsPeriodNotifier extends Notifier<StatsPeriod> {

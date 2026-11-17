@@ -8,7 +8,7 @@ import '../../../../core/constants/app_typography.dart';
 import '../../../../core/currency/currency_provider.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../providers/expense_list_providers.dart';
-import '../providers/stats_providers.dart';
+import '../../../statistics/presentation/providers/stats_providers.dart';
 import '../widgets/category_distribution_bar.dart';
 import '../widgets/hero_monthly_card.dart';
 import '../widgets/metric_tile.dart';

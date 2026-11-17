@@ -6,7 +6,7 @@ import 'package:expense_tracker/features/expenses/domain/entities/expense.dart';
 import 'package:expense_tracker/features/expenses/domain/entities/expense_category.dart';
 import 'package:expense_tracker/features/expenses/domain/repositories/expense_repository.dart';
 import 'package:expense_tracker/features/expenses/presentation/providers/expense_list_providers.dart';
-import 'package:expense_tracker/features/expenses/presentation/providers/stats_providers.dart';
+import 'package:expense_tracker/features/statistics/presentation/providers/stats_providers.dart';
 
 class MockExpenseRepository implements ExpenseRepository {
   List<Expense> expenses = [];

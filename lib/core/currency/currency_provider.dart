@@ -101,7 +101,3 @@ class CurrencyNotifier extends Notifier<CurrencyState> {
 final currencyProvider = NotifierProvider<CurrencyNotifier, CurrencyState>(
   CurrencyNotifier.new,
 );
-
-final currencySymbolProvider = Provider<String>((ref) {
-  return ref.watch(currencyProvider).currency.symbol;
-});

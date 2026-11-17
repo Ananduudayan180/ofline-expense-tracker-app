@@ -84,9 +84,7 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
                     for (final b in widget.breakdowns)
                       b.category.type: b.category.getEffectiveColor(context),
                   },
-                  textColor: colors.ink,
                   cardBgColor: colors.surfaceCard,
-                  isDark: colors.isDark,
                 ),
               );
             },
@@ -149,18 +147,14 @@ class _DonutChartPainter extends CustomPainter {
   final double animationProgress;
   final Color trackColor;
   final Map<dynamic, Color> categoryColors;
-  final Color textColor;
   final Color cardBgColor;
-  final bool isDark;
 
   _DonutChartPainter({
     required this.breakdowns,
     required this.animationProgress,
     required this.trackColor,
     required this.categoryColors,
-    required this.textColor,
     required this.cardBgColor,
-    required this.isDark,
   });
 
   @override
@@ -289,8 +283,6 @@ class _DonutChartPainter extends CustomPainter {
         oldDelegate.breakdowns != breakdowns ||
         oldDelegate.trackColor != trackColor ||
         oldDelegate.categoryColors != categoryColors ||
-        oldDelegate.textColor != textColor ||
-        oldDelegate.cardBgColor != cardBgColor ||
-        oldDelegate.isDark != isDark;
+        oldDelegate.cardBgColor != cardBgColor;
   }
 }

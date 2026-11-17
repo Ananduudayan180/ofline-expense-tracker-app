@@ -9,19 +9,15 @@ import 'package:flutter/services.dart';
 
 class BottomSheetHeroAmountCard extends StatelessWidget {
   final TextEditingController amountController;
-  final bool showEnterAmountHint;
   final void Function(String) setAmountFromInput;
   final VoidCallback clearAmount;
-  final VoidCallback? onResetAmountHint;
   final String? currencySymbol;
 
   const BottomSheetHeroAmountCard({
     super.key,
     required this.amountController,
-    this.showEnterAmountHint = false,
     required this.setAmountFromInput,
     required this.clearAmount,
-    this.onResetAmountHint,
     this.currencySymbol,
   });
 
@@ -45,10 +41,7 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceCard,
         borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-        border: Border.all(
-          color: showEnterAmountHint ? colors.error : colors.borderSubtle,
-          width: 1,
-        ),
+        border: Border.all(color: colors.borderSubtle, width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: colors.isDark ? 0.3 : 0.02),
@@ -118,12 +111,6 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
                         ),
                         onChanged: (val) {
                           setAmountFromInput(val);
-                          if (showEnterAmountHint) {
-                            final parsed = double.tryParse(val) ?? 0.0;
-                            if (parsed > 0) {
-                              onResetAmountHint?.call();
-                            }
-                          }
                         },
                       ),
                     ),

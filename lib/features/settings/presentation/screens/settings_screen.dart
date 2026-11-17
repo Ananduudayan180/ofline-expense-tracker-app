@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
@@ -307,7 +308,7 @@ class SettingsScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Version 1.4.2 & license details',
+                            'Version: 1.1.0+2',
                             style: typography.labelSm.copyWith(
                               color: colors.textMuted,
                               fontSize: 13,
@@ -336,26 +337,39 @@ class SettingsScreen extends ConsumerWidget {
   void _showAppInfoModal(BuildContext context) {
     final colors = context.colors;
     final typography = context.typography;
+    const privacyPolicyUrl = 'https://sites.google.com/view/expenso-app-policy';
+
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return Container(
-          padding: const EdgeInsets.all(AppDimens.spaceLg),
+          padding: EdgeInsets.only(
+            left: AppDimens.margin,
+            right: AppDimens.margin,
+            top: AppDimens.spaceMd,
+            bottom: MediaQuery.paddingOf(ctx).bottom + AppDimens.spaceLg,
+          ),
           decoration: BoxDecoration(
             color: colors.background,
             borderRadius: const BorderRadius.vertical(
               top: Radius.circular(AppDimens.radiusXl),
             ),
             border: Border(
-              top: BorderSide(color: colors.borderSubtle, width: 1),
+              top: BorderSide(
+                color: colors.borderSubtle.withValues(
+                  alpha: colors.isDark ? 0.35 : 0.6,
+                ),
+                width: 1,
+              ),
             ),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Drag handle
               Center(
                 child: Container(
                   width: 36,
@@ -367,97 +381,171 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppDimens.spaceMd),
+              // Header row
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: colors.primary,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      Icons.account_balance_wallet_rounded,
-                      color: colors.onPrimary,
-                      size: 26,
+                  Text(
+                    'App Info',
+                    style: typography.headlineMd.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.ink,
                     ),
                   ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Expenso',
-                          style: typography.headlineMd.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: colors.ink,
-                          ),
-                        ),
-                        Text(
-                          'Version 1.4.2 (Build 100)',
-                          style: typography.labelSm.copyWith(
-                            color: colors.textMuted,
-                          ),
-                        ),
-                      ],
+                  IconButton(
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: colors.textMuted,
+                      size: 22,
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: AppDimens.spaceLg),
+              const SizedBox(height: AppDimens.spaceSm),
+              // Info card
               Container(
-                padding: const EdgeInsets.all(AppDimens.spaceMd),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimens.spaceMd,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: colors.surfaceCard,
-                  borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-                  border: Border.all(color: colors.borderSubtle, width: 1),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(
+                    color: colors.borderSubtle.withValues(
+                      alpha: colors.isDark ? 0.35 : 0.6,
+                    ),
+                    width: 1,
+                  ),
                 ),
                 child: Column(
                   children: [
-                    _ModalInfoRow(
-                      icon: Icons.cloud_off_outlined,
-                      title: '100% Offline Storage',
-                      subtitle: 'All data is stored locally via Hive NoSQL database. No cloud tracking.',
+                    // App Name
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'App Name',
+                            style: typography.titleSm.copyWith(
+                              color: colors.textMuted,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            'Expenso',
+                            style: typography.titleSm.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: colors.ink,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    Divider(color: colors.borderSubtle, height: 24),
-                    _ModalInfoRow(
-                      icon: Icons.shield_outlined,
-                      title: 'Privacy Guaranteed',
-                      subtitle: 'Zero analytics, zero tracking, and no external network queries.',
+                    Divider(
+                      color: colors.borderSubtle.withValues(
+                        alpha: colors.isDark ? 0.3 : 0.6,
+                      ),
+                      height: 1,
                     ),
-                    Divider(color: colors.borderSubtle, height: 24),
-                    _ModalInfoRow(
-                      icon: Icons.palette_outlined,
-                      title: 'Tactile Design',
-                      subtitle: 'Custom utility theme powered by Google Plus Jakarta Sans typography.',
+                    // App Version
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'App Version',
+                            style: typography.titleSm.copyWith(
+                              color: colors.textMuted,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.surfaceContainerLow,
+                              borderRadius: BorderRadius.circular(
+                                AppDimens.radiusFull,
+                              ),
+                              border: Border.all(
+                                color: colors.borderSubtle,
+                                width: 1,
+                              ),
+                            ),
+                            child: Text(
+                              '1.1.0+2',
+                              style: typography.labelMd.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: colors.ink,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Divider(
+                      color: colors.borderSubtle.withValues(
+                        alpha: colors.isDark ? 0.3 : 0.6,
+                      ),
+                      height: 1,
+                    ),
+                    // Privacy Policy
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Privacy Policy',
+                            style: typography.titleSm.copyWith(
+                              color: colors.textMuted,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          InkWell(
+                            onTap: () {
+                              HapticFeedback.lightImpact();
+                              _openPrivacyPolicy(ctx, privacyPolicyUrl);
+                            },
+                            borderRadius: BorderRadius.circular(8),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      privacyPolicyUrl,
+                                      style: typography.bodyMd.copyWith(
+                                        color: colors.primary,
+                                        fontWeight: FontWeight.w600,
+                                        decoration: TextDecoration.underline,
+                                        decorationColor: colors.primary,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Icon(
+                                    Icons.open_in_new_rounded,
+                                    size: 18,
+                                    color: colors.primary,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
-                ),
-              ),
-              const SizedBox(height: AppDimens.spaceLg),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colors.surfaceCard,
-                    foregroundColor: colors.ink,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        AppDimens.radiusDefault,
-                      ),
-                      side: BorderSide(color: colors.borderSubtle),
-                    ),
-                    elevation: 0,
-                  ),
-                  onPressed: () => Navigator.of(ctx).pop(),
-                  child: Text(
-                    'Close',
-                    style: typography.labelMd.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
                 ),
               ),
               const SizedBox(height: AppDimens.spaceMd),
@@ -466,6 +554,28 @@ class SettingsScreen extends ConsumerWidget {
         );
       },
     );
+  }
+
+  Future<void> _openPrivacyPolicy(BuildContext context, String url) async {
+    final uri = Uri.parse(url);
+    try {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        return;
+      }
+    } catch (_) {}
+    await Clipboard.setData(ClipboardData(text: url));
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Link copied to clipboard!'),
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      );
+    }
   }
 }
 
@@ -516,56 +626,6 @@ class _ThemeCapsuleButton extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _ModalInfoRow extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  const _ModalInfoRow({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typography = context.typography;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 20, color: colors.primary),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: typography.titleSm.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: colors.ink,
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                subtitle,
-                style: typography.labelSm.copyWith(
-                  color: colors.textMuted,
-                  height: 1.3,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

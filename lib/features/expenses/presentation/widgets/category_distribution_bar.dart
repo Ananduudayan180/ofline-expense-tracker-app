@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
@@ -20,15 +21,18 @@ class CategoryDistributionBar extends StatelessWidget {
     final typography = context.typography;
 
     // Only keep categories that have positive percentages
-    final activeBreakdowns =
-        breakdowns.where((b) => b.percentage > 0).toList();
+    final activeBreakdowns = breakdowns.where((b) => b.percentage > 0).toList();
 
     return Container(
       padding: const EdgeInsets.all(AppDimens.spaceMd),
       decoration: BoxDecoration(
         color: colors.surfaceCard,
         borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-        border: Border.all(color: colors.borderSubtle, width: 1),
+        border: Border.all(
+          color: colors.borderSubtle.withValues(
+            alpha: colors.isDark ? 0.35 : 0.6,
+          ),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: colors.isDark ? 0.3 : 0.02),
@@ -51,7 +55,9 @@ class CategoryDistributionBar extends StatelessWidget {
                 ),
               ),
               Text(
-                topCategoryName != null ? 'Top: $topCategoryName' : 'All categories',
+                topCategoryName != null
+                    ? 'Top: $topCategoryName'
+                    : 'All categories',
                 style: typography.labelSm.copyWith(
                   color: colors.textMuted,
                   fontWeight: FontWeight.w500,
@@ -103,9 +109,7 @@ class CategoryDistributionBar extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     b.category.label,
-                    style: typography.labelSm.copyWith(
-                      color: colors.textMuted,
-                    ),
+                    style: typography.labelSm.copyWith(color: colors.textMuted),
                   ),
                 ],
               );

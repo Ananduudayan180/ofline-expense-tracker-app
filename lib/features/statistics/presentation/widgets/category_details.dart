@@ -27,7 +27,11 @@ class CategoryDetails extends ConsumerWidget {
       decoration: BoxDecoration(
         color: colors.surfaceCard,
         borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-        border: Border.all(color: colors.borderSubtle, width: 1),
+        border: Border.all(
+          color: colors.borderSubtle.withValues(
+            alpha: colors.isDark ? 0.35 : 0.6,
+          ),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

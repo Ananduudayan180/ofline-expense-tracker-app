@@ -27,7 +27,11 @@ class MetricTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceCard,
         borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-        border: Border.all(color: colors.borderSubtle, width: 1),
+        border: Border.all(
+          color: colors.borderSubtle.withValues(
+            alpha: colors.isDark ? 0.35 : 0.6,
+          ),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: colors.isDark ? 0.3 : 0.02),

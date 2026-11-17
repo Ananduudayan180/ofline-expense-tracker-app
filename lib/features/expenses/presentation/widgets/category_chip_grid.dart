@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
@@ -56,9 +57,7 @@ class CategoryChipGrid extends StatelessWidget {
                     curve: Curves.easeInOut,
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
-                      color: isSelected
-                          ? colors.primary
-                          : colors.surfaceCard,
+                      color: isSelected ? colors.primary : colors.surfaceCard,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected
@@ -70,7 +69,9 @@ class CategoryChipGrid extends StatelessWidget {
                         BoxShadow(
                           color: isSelected
                               ? colors.primary.withValues(alpha: 0.3)
-                              : Colors.black.withValues(alpha: colors.isDark ? 0.2 : 0.02),
+                              : Colors.black.withValues(
+                                  alpha: colors.isDark ? 0.2 : 0.02,
+                                ),
                           offset: const Offset(0, 2),
                           blurRadius: 4,
                         ),
@@ -85,8 +86,8 @@ class CategoryChipGrid extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? (colors.isDark
-                                    ? Colors.black.withValues(alpha: 0.15)
-                                    : Colors.white.withValues(alpha: 0.8))
+                                      ? Colors.black.withValues(alpha: 0.15)
+                                      : Colors.white.withValues(alpha: 0.8))
                                 : colors.surfaceContainerLow,
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -104,7 +105,6 @@ class CategoryChipGrid extends StatelessWidget {
                             fontWeight: isSelected
                                 ? FontWeight.w700
                                 : FontWeight.w500,
-                            fontSize: 11,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

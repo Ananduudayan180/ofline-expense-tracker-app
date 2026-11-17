@@ -34,7 +34,7 @@ class NoteInputField extends ConsumerWidget {
         const SizedBox(height: 6),
         TextField(
           controller: noteController,
-          style: TextStyle(color: colors.ink),
+          style: typography.bodyLg.copyWith(color: colors.ink),
           minLines: 1,
           maxLines: 2,
           onChanged: (val) => notifier.setNote(val),

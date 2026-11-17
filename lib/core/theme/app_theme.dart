@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../constants/app_colors.dart';
+import '../constants/app_typography.dart';
 
 class AppTheme {
   AppTheme._();
 
   static ThemeData get lightTheme {
     const palette = AppColors.light;
+    final typography = AppTypographyScale(palette.ink, palette.textMuted);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       scaffoldBackgroundColor: palette.background,
       primaryColor: palette.primary,
       fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
+      textTheme: typography.toTextTheme(),
       colorScheme: ColorScheme(
         brightness: Brightness.light,
         primary: palette.primary,
@@ -36,11 +40,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: palette.ink),
-        titleTextStyle: GoogleFonts.plusJakartaSans(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: palette.ink,
-        ),
+        titleTextStyle: typography.headlineMd,
       ),
       cardTheme: CardThemeData(
         color: palette.surfaceCard,
@@ -60,12 +60,14 @@ class AppTheme {
 
   static ThemeData get darkTheme {
     const palette = AppColors.dark;
+    final typography = AppTypographyScale(palette.ink, palette.textMuted);
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
       scaffoldBackgroundColor: palette.background,
       primaryColor: palette.primary,
       fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
+      textTheme: typography.toTextTheme(),
       colorScheme: ColorScheme(
         brightness: Brightness.dark,
         primary: palette.primary,
@@ -89,11 +91,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
         iconTheme: IconThemeData(color: palette.ink),
-        titleTextStyle: GoogleFonts.plusJakartaSans(
-          fontSize: 18,
-          fontWeight: FontWeight.w600,
-          color: palette.ink,
-        ),
+        titleTextStyle: typography.headlineMd,
       ),
       cardTheme: CardThemeData(
         color: palette.surfaceCard,

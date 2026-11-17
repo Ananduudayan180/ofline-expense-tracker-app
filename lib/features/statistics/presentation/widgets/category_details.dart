@@ -79,10 +79,7 @@ class CategoryDetails extends ConsumerWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Log an expense to see breakdown details',
-                    style: typography.bodyMd.copyWith(
-                      color: colors.textMuted,
-                      fontSize: 13,
-                    ),
+                    style: typography.bodySm.copyWith(color: colors.textMuted),
                   ),
                 ],
               ),
@@ -131,8 +128,7 @@ class CategoryDetails extends ConsumerWidget {
                         children: [
                           Text(
                             item.category.fullName,
-                            style: typography.titleSm.copyWith(
-                              fontSize: 14,
+                            style: typography.bodyMd.copyWith(
                               fontWeight: FontWeight.w600,
                               color: colors.ink,
                             ),
@@ -155,8 +151,7 @@ class CategoryDetails extends ConsumerWidget {
                             item.amount,
                             symbol: currency.symbol,
                           ),
-                          style: typography.titleSm.copyWith(
-                            fontSize: 14,
+                          style: typography.bodyMd.copyWith(
                             fontWeight: FontWeight.w700,
                             color: colors.ink,
                           ),

@@ -60,7 +60,6 @@ class CurrencySection extends ConsumerWidget {
                             style: typography.titleSm.copyWith(
                               fontWeight: FontWeight.w700,
                               color: colors.ink,
-                              fontSize: 15,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -88,7 +87,6 @@ class CurrencySection extends ConsumerWidget {
                             child: Text(
                               'Auto',
                               style: typography.labelSm.copyWith(
-                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: colors.primary,
                               ),

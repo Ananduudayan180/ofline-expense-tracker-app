@@ -193,7 +193,10 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
               isEditing
                   ? "Couldn't update the expense. Try again."
                   : "Couldn't save the expense. Try again.",
-              style: TextStyle(color: colors.error, fontSize: 13),
+              style: AppTypographyScale(
+                colors.ink,
+                colors.textMuted,
+              ).bodySm.copyWith(color: colors.error),
             ),
           ),
         );
@@ -248,7 +251,10 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
               message,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: colors.ink, fontSize: 13),
+              style: AppTypographyScale(
+                colors.ink,
+                colors.textMuted,
+              ).bodySm.copyWith(color: colors.ink),
             ),
           ),
         ],

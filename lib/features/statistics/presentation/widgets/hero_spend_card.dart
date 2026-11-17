@@ -103,9 +103,8 @@ class HeroSpendCard extends ConsumerWidget {
               const SizedBox(width: 6),
               Text(
                 '${stats.count} tracked expenses',
-                style: typography.bodyMd.copyWith(
+                style: typography.bodySm.copyWith(
                   color: colors.onPrimary,
-                  fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
               ),

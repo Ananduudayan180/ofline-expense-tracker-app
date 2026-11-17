@@ -104,9 +104,8 @@ class TransactionListTile extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Text(
                       '${DateFormatter.formatDisplayDate(expense.dateTime)} • ${expense.category.label}',
-                      style: typography.bodyMd.copyWith(
+                      style: typography.bodySm.copyWith(
                         color: colors.textMuted,
-                        fontSize: 13,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

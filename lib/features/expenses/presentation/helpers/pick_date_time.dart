@@ -128,7 +128,7 @@ Future<void> pickDateTime(BuildContext context, WidgetRef ref) async {
                   onPressed: () => Navigator.of(dialogCtx).pop(),
                   child: Text(
                     'Cancel',
-                    style: TextStyle(color: colors.textMuted),
+                    style: typography.labelMd.copyWith(color: colors.textMuted),
                   ),
                 ),
                 FilledButton(
@@ -192,15 +192,11 @@ class _DateTimeRow extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: typography.labelSm.copyWith(
-                    color: colors.textMuted,
-                    fontSize: 11,
-                  ),
+                  style: typography.labelSm.copyWith(color: colors.textMuted),
                 ),
                 Text(
                   value,
-                  style: typography.titleSm.copyWith(
-                    fontSize: 13,
+                  style: typography.labelMd.copyWith(
                     fontWeight: FontWeight.w600,
                     color: colors.ink,
                   ),

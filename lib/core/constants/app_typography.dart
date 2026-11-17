@@ -67,6 +67,20 @@ class AppTypographyScale {
     color: ink,
   );
 
+  TextStyle get titleMd => GoogleFonts.plusJakartaSans(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    height: 24 / 18,
+    color: ink,
+  );
+
+  TextStyle get chartValue => GoogleFonts.plusJakartaSans(
+    fontSize: 22,
+    fontWeight: FontWeight.w800,
+    height: 28 / 22,
+    color: ink,
+  );
+
   TextStyle get bodyLg => GoogleFonts.plusJakartaSans(
     fontSize: 16,
     fontWeight: FontWeight.w400,
@@ -89,12 +103,53 @@ class AppTypographyScale {
     color: ink,
   );
 
+  TextStyle get labelLg => GoogleFonts.plusJakartaSans(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    height: 20 / 14,
+    color: ink,
+  );
+
   TextStyle get labelSm => GoogleFonts.plusJakartaSans(
     fontSize: 11,
     fontWeight: FontWeight.w600,
     height: 14 / 11,
     letterSpacing: 0.33,
     color: textMuted,
+  );
+
+  TextStyle get bodySm => GoogleFonts.plusJakartaSans(
+    fontSize: 13,
+    fontWeight: FontWeight.w400,
+    height: 18 / 13,
+    color: textMuted,
+  );
+
+  TextStyle get labelXs => GoogleFonts.plusJakartaSans(
+    fontSize: 10,
+    fontWeight: FontWeight.w600,
+    height: 14 / 10,
+    letterSpacing: 0.2,
+    color: textMuted,
+  );
+
+  /// Maps the app's semantic type scale to Material's standard text roles.
+  TextTheme toTextTheme() => TextTheme(
+    displayLarge: displayHero,
+    displayMedium: displayHeroMobile,
+    displaySmall: numericHero,
+    headlineLarge: headlineLg,
+    headlineMedium: headlineMd,
+    headlineSmall: titleSm,
+    titleLarge: titleMd,
+    titleMedium: titleSm,
+    titleSmall: labelMd,
+    bodyLarge: bodyLg,
+    bodyMedium: bodyMd,
+    bodySmall: bodySm,
+    labelLarge: labelMd,
+    labelMedium: labelSm,
+    labelSmall: labelXs,
   );
 }
 

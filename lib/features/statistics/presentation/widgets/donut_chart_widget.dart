@@ -121,11 +121,7 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
                         widget.totalAmount,
                         symbol: widget.currencySymbol,
                       ),
-                      style: typography.headlineMd.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: colors.ink,
-                        fontSize: 22,
-                      ),
+                      style: typography.chartValue.copyWith(color: colors.ink),
                     ),
                     const SizedBox(height: 2),
                     Text(
@@ -253,14 +249,14 @@ class _DonutChartPainter extends CustomPainter {
           final textPainter = TextPainter(
             text: TextSpan(
               text: labelText,
-              style: TextStyle(
-                color: segTextColor.withValues(
-                  alpha: ((animationProgress - 0.6) / 0.4).clamp(0.0, 1.0),
-                ),
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.2,
-              ),
+              style: AppTypographyScale(segTextColor, segTextColor).labelSm
+                  .copyWith(
+                    color: segTextColor.withValues(
+                      alpha: ((animationProgress - 0.6) / 0.4).clamp(0.0, 1.0),
+                    ),
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
+                  ),
             ),
             textDirection: TextDirection.ltr,
           )..layout();

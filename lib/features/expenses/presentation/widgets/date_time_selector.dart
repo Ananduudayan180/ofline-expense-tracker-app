@@ -57,8 +57,7 @@ class DateTimeSelector extends ConsumerWidget {
                       children: [
                         Text(
                           DateFormatter.formatFullDate(addState.date),
-                          style: typography.titleSm.copyWith(
-                            fontSize: 14,
+                          style: typography.bodyMd.copyWith(
                             fontWeight: FontWeight.w600,
                             color: colors.ink,
                           ),
@@ -67,7 +66,6 @@ class DateTimeSelector extends ConsumerWidget {
                           DateFormat('h:mm a').format(addState.date),
                           style: typography.labelSm.copyWith(
                             color: colors.textMuted,
-                            fontSize: 12,
                           ),
                         ),
                       ],

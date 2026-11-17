@@ -304,7 +304,6 @@ class _AutoDetectTile extends StatelessWidget {
                               'ACTIVE',
                               style: typography.labelSm.copyWith(
                                 color: colors.onPrimary,
-                                fontSize: 10,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),

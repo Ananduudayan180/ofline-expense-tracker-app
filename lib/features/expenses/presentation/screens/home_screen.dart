@@ -49,7 +49,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         error: (err, stack) => Center(
           child: Text(
             'Error loading data: $err',
-            style: TextStyle(color: colors.error),
+            style: typography.bodyMd.copyWith(color: colors.error),
           ),
         ),
         data: (expenses) {

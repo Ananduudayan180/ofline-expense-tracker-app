@@ -30,11 +30,7 @@ class ThemeSection extends ConsumerWidget {
             children: [
               Text(
                 'Theme Mode',
-                style: typography.labelMd.copyWith(
-                  color: colors.textMuted,
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14,
-                ),
+                style: typography.labelLg.copyWith(color: colors.textMuted),
               ),
               const SizedBox(height: 12),
               Container(

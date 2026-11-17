@@ -87,15 +87,13 @@ class _AppInfoTile extends StatelessWidget {
                       style: typography.titleSm.copyWith(
                         fontWeight: FontWeight.w700,
                         color: colors.ink,
-                        fontSize: 15,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       'Version: 1.1.0+2',
-                      style: typography.labelSm.copyWith(
+                      style: typography.bodySm.copyWith(
                         color: colors.textMuted,
-                        fontSize: 13,
                       ),
                     ),
                   ],

@@ -107,12 +107,11 @@ class SaveAndUpdateButton extends StatelessWidget {
                       color: btnFg,
                     ),
                     const SizedBox(width: AppDimens.spaceSm),
-                    Text(
+              Text(
                       buttonText,
                       style: typography.titleSm.copyWith(
                         fontWeight: FontWeight.w700,
                         color: btnFg,
-                        fontSize: 16,
                       ),
                     ),
                   ],

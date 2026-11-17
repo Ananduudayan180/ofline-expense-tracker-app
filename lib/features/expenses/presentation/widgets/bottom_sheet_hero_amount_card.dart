@@ -60,7 +60,7 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'EXPENSE TOTAL',
+            'TAP TO ENTER',
             style: typography.labelMd.copyWith(
               color: colors.textMuted,
               letterSpacing: 1.0,
@@ -92,6 +92,7 @@ class BottomSheetHeroAmountCard extends StatelessWidget {
                     ),
                     child: IntrinsicWidth(
                       child: TextField(
+                        autofocus: true,
                         controller: amountController,
                         keyboardType: const TextInputType.numberWithOptions(
                           decimal: true,

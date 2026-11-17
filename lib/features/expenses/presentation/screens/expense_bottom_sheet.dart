@@ -277,125 +277,129 @@ class _ExpenseBottomSheetState extends ConsumerState<ExpenseBottomSheet> {
       }
     });
 
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.sizeOf(context).height * 0.9,
-      ),
-      padding: EdgeInsets.only(
-        left: AppDimens.margin,
-        right: AppDimens.margin,
-        top: AppDimens.spaceMd,
-        bottom:
-            MediaQuery.paddingOf(context).bottom +
-            bottomInset +
-            AppDimens.spaceMd,
-      ),
-      decoration: BoxDecoration(
-        color: colors.background,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(AppDimens.radiusXl),
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.9,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: colors.isDark ? 0.4 : 0.12),
-            blurRadius: 24,
-            offset: const Offset(0, -6),
+        padding: EdgeInsets.only(
+          left: AppDimens.margin,
+          right: AppDimens.margin,
+          top: AppDimens.spaceMd,
+          bottom:
+              MediaQuery.paddingOf(context).bottom +
+              bottomInset +
+              AppDimens.spaceMd,
+        ),
+        decoration: BoxDecoration(
+          color: colors.background,
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppDimens.radiusXl),
           ),
-        ],
-      ),
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Drag handle
-            Center(
-              child: Container(
-                width: 44,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: colors.isDark ? 0.4 : 0.12),
+              blurRadius: 24,
+              offset: const Offset(0, -6),
             ),
-            const SizedBox(height: AppDimens.spaceMd),
-
-            // Sheet Header with Title & Close button
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  _isEditing ? 'Edit Expense' : 'Add Expense',
-                  style: typography.headlineMd.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colors.ink,
+          ],
+        ),
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Drag handle
+              Center(
+                child: Container(
+                  width: 44,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: colors.surfaceContainerLow,
-                    ),
-                    child: Icon(Icons.close, size: 18, color: colors.ink),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppDimens.spaceMd),
-
-            // Hero Amount Card
-            BottomSheetHeroAmountCard(
-              amountController: _amountController,
-              currencySymbol: currency.symbol,
-              setAmountFromInput: notifier.setAmountFromInput,
-              clearAmount: notifier.clearAmount,
-            ),
-            const SizedBox(height: AppDimens.spaceLg),
-
-            // Category Picker Section
-            CategoryChipGrid(
-              selectedCategory: category,
-              onSelect: (cat) => notifier.selectCategory(cat),
-            ),
-            const SizedBox(height: AppDimens.spaceLg),
-
-            // Date & Time + Note Group Card
-            Container(
-              padding: const EdgeInsets.all(AppDimens.spaceMd),
-              decoration: BoxDecoration(
-                color: colors.surfaceCard,
-                borderRadius: BorderRadius.circular(AppDimens.radiusLg),
-                border: Border.all(color: colors.borderSubtle, width: 1),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(height: AppDimens.spaceMd),
+
+              // Sheet Header with Title & Close button
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Date & Time Selector
-                  DateTimeSelector(),
-                  const SizedBox(height: AppDimens.spaceMd),
-                  // Note Input Field
-                  NoteInputField(noteController: _noteController),
+                  Text(
+                    _isEditing ? 'Edit Expense' : 'Add Expense',
+                    style: typography.headlineMd.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colors.ink,
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: colors.surfaceContainerLow,
+                      ),
+                      child: Icon(Icons.close, size: 18, color: colors.ink),
+                    ),
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: AppDimens.spaceLg),
+              const SizedBox(height: AppDimens.spaceMd),
 
-            // Save / Update Button
-            SaveAndUpdateButton(
-              handleSave: _handleSave,
-              isEditing: _isEditing,
-              isSaving: _isSaving,
-              showEnterAmountHint: _showEnterAmountHint,
-              showNoChangesHint: _showNoChangesHint,
-            ),
-            const SizedBox(height: AppDimens.spaceSm),
-          ],
+              // Hero Amount Card
+              BottomSheetHeroAmountCard(
+                amountController: _amountController,
+                currencySymbol: currency.symbol,
+                setAmountFromInput: notifier.setAmountFromInput,
+                clearAmount: notifier.clearAmount,
+              ),
+              const SizedBox(height: AppDimens.spaceLg),
+
+              // Category Picker Section
+              CategoryChipGrid(
+                selectedCategory: category,
+                onSelect: (cat) => notifier.selectCategory(cat),
+              ),
+              const SizedBox(height: AppDimens.spaceLg),
+
+              // Date & Time + Note Group Card
+              Container(
+                padding: const EdgeInsets.all(AppDimens.spaceMd),
+                decoration: BoxDecoration(
+                  color: colors.surfaceCard,
+                  borderRadius: BorderRadius.circular(AppDimens.radiusLg),
+                  border: Border.all(color: colors.borderSubtle, width: 1),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Date & Time Selector
+                    DateTimeSelector(),
+                    const SizedBox(height: AppDimens.spaceMd),
+                    // Note Input Field
+                    NoteInputField(noteController: _noteController),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppDimens.spaceLg),
+
+              // Save / Update Button
+              SaveAndUpdateButton(
+                handleSave: _handleSave,
+                isEditing: _isEditing,
+                isSaving: _isSaving,
+                showEnterAmountHint: _showEnterAmountHint,
+                showNoChangesHint: _showNoChangesHint,
+              ),
+              const SizedBox(height: AppDimens.spaceSm),
+            ],
+          ),
         ),
       ),
     );

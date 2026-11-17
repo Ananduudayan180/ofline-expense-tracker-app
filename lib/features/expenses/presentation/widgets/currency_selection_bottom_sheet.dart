@@ -7,6 +7,8 @@ import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
 import '../../../../core/currency/app_currency.dart';
 import '../../../../core/currency/currency_provider.dart';
+import 'currency_grid_item.dart';
+import 'currency_search_bar.dart';
 
 class CurrencySelectionBottomSheet extends ConsumerStatefulWidget {
   const CurrencySelectionBottomSheet({super.key});
@@ -120,60 +122,11 @@ class _CurrencySelectionBottomSheetState
           const SizedBox(height: AppDimens.spaceMd),
 
           // Search Field
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimens.margin),
-            child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.spaceMd,
-              ),
-              decoration: BoxDecoration(
-                color: colors.surfaceCard,
-                borderRadius: BorderRadius.circular(AppDimens.radiusDefault),
-                border: Border.all(color: colors.borderSubtle, width: 1),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.search_rounded, size: 20, color: colors.textMuted),
-                  const SizedBox(width: AppDimens.spaceSm),
-                  Expanded(
-                    child: TextField(
-                      controller: _searchController,
-                      onChanged: (val) {
-                        setState(() {
-                          _searchQuery = val.trim();
-                        });
-                      },
-                      style: typography.bodyMd.copyWith(color: colors.ink),
-                      decoration: InputDecoration(
-                        hintText: 'Search currency, code or country...',
-                        hintStyle: typography.bodyMd.copyWith(
-                          color: colors.textMuted,
-                        ),
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 12,
-                        ),
-                      ),
-                    ),
-                  ),
-                  if (_searchQuery.isNotEmpty)
-                    GestureDetector(
-                      onTap: () {
-                        _searchController.clear();
-                        setState(() {
-                          _searchQuery = '';
-                        });
-                      },
-                      child: Icon(
-                        Icons.clear_rounded,
-                        size: 18,
-                        color: colors.textMuted,
-                      ),
-                    ),
-                ],
-              ),
-            ),
+          CurrencySearchBar(
+            controller: _searchController,
+            query: _searchQuery,
+            onQueryChanged: (query) => setState(() => _searchQuery = query),
+            onClear: () => setState(() => _searchQuery = ''),
           ),
           const SizedBox(height: AppDimens.spaceMd),
 
@@ -231,7 +184,7 @@ class _CurrencySelectionBottomSheetState
 
                 // Currency rows
                 for (final curr in filteredCurrencies) ...[
-                  _CurrencyRowTile(
+                  CurrencyGridItem(
                     currency: curr,
                     isSelected: !isAuto && activeCurrency.code == curr.code,
                     onTap: () async {
@@ -375,114 +328,6 @@ class _AutoDetectTile extends StatelessWidget {
                   color: colors.primaryDark,
                   size: 22,
                 ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CurrencyRowTile extends StatelessWidget {
-  final AppCurrency currency;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _CurrencyRowTile({
-    required this.currency,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typography = context.typography;
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppDimens.radiusDefault),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimens.spaceMd,
-            vertical: 12,
-          ),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? colors.primary.withValues(alpha: colors.isDark ? 0.12 : 0.15)
-                : colors.surfaceCard,
-            borderRadius: BorderRadius.circular(AppDimens.radiusDefault),
-            border: Border.all(
-              color: isSelected ? colors.primary : colors.borderSubtle,
-              width: isSelected ? 1.5 : 1,
-            ),
-          ),
-          child: Row(
-            children: [
-              // Flag emoji
-              Text(currency.flag, style: const TextStyle(fontSize: 24)),
-              const SizedBox(width: AppDimens.spaceMd),
-
-              // Code & Name
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          currency.code,
-                          style: typography.titleSm.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: colors.ink,
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          '• ${currency.country}',
-                          style: typography.labelSm.copyWith(
-                            color: colors.textMuted,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      currency.name,
-                      style: typography.labelSm.copyWith(
-                        color: colors.textMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // Big symbol pill
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? colors.primary
-                      : colors.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(AppDimens.radiusFull),
-                ),
-                child: Text(
-                  currency.symbol,
-                  style: typography.titleSm.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: isSelected ? colors.onPrimary : colors.ink,
-                  ),
-                ),
-              ),
-              if (isSelected) ...[
-                const SizedBox(width: 8),
-                Icon(Icons.check_rounded, color: colors.primaryDark, size: 20),
-              ],
             ],
           ),
         ),

@@ -282,11 +282,15 @@ class _AutoDetectTile extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          'Device Region (Auto)',
-                          style: typography.titleSm.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: colors.ink,
+                        Flexible(
+                          child: Text(
+                            'Device Region (Auto)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: typography.titleSm.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: colors.ink,
+                            ),
                           ),
                         ),
                         if (isSelected) ...[
@@ -314,6 +318,8 @@ class _AutoDetectTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       'Matched ${deviceCurrency.country} • ${deviceCurrency.flag} ${deviceCurrency.symbol} (${deviceCurrency.code})',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: typography.labelSm.copyWith(
                         color: colors.textMuted,
                       ),
@@ -324,7 +330,7 @@ class _AutoDetectTile extends StatelessWidget {
               if (isSelected)
                 Icon(
                   Icons.check_circle_rounded,
-                  color: colors.primaryDark,
+                  color: colors.isDark ? colors.primaryDark : colors.primary,
                   size: 22,
                 ),
             ],

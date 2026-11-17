@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 
-import '../database/hive_service.dart';
+import '../../../../core/database/hive_service.dart';
 
 class ThemeModeNotifier extends Notifier<ThemeMode> {
   static const String _themeModeKey = 'app_theme_mode';

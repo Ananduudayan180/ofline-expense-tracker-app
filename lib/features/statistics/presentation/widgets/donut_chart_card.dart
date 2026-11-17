@@ -1,7 +1,7 @@
 import 'package:expense_tracker/core/constants/app_colors.dart';
 import 'package:expense_tracker/core/constants/app_dimens.dart';
 import 'package:expense_tracker/core/constants/app_typography.dart';
-import 'package:expense_tracker/core/currency/currency_provider.dart';
+import 'package:expense_tracker/features/settings/presentation/providers/currency_provider.dart';
 import 'package:expense_tracker/features/statistics/presentation/providers/stats_providers.dart';
 import 'package:expense_tracker/features/expenses/domain/entities/period_stats.dart';
 import 'package:expense_tracker/features/statistics/presentation/widgets/donut_chart_widget.dart';

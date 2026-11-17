@@ -1,14 +1,15 @@
 import 'dart:ui';
+
 import 'package:intl/intl.dart';
 
 /// ISO 4217 Currency representation with ISO 3166-1 country metadata and flags.
 class AppCurrency {
-  final String code;        // ISO 4217 currency code (e.g. 'INR', 'USD', 'EUR')
-  final String symbol;      // Currency symbol (e.g. '₹', '$', '€')
-  final String name;        // Currency name (e.g. 'Indian Rupee')
+  final String code; // ISO 4217 currency code (e.g. 'INR', 'USD', 'EUR')
+  final String symbol; // Currency symbol (e.g. '₹', '$', '€')
+  final String name; // Currency name (e.g. 'Indian Rupee')
   final String countryCode; // ISO 3166-1 alpha-2 country code (e.g. 'IN', 'US')
-  final String country;     // Country name (e.g. 'India')
-  final String flag;        // Country flag emoji (e.g. '🇮🇳')
+  final String country; // Country name (e.g. 'India')
+  final String flag; // Country flag emoji (e.g. '🇮🇳')
 
   const AppCurrency({
     required this.code,
@@ -498,8 +499,26 @@ class AppCurrency {
   ];
 
   static const Set<String> _eurozoneCountries = {
-    'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'AT', 'IE', 'PT', 'FI',
-    'GR', 'CY', 'EE', 'LV', 'LT', 'LU', 'MT', 'SK', 'SI', 'HR',
+    'DE',
+    'FR',
+    'IT',
+    'ES',
+    'NL',
+    'BE',
+    'AT',
+    'IE',
+    'PT',
+    'FI',
+    'GR',
+    'CY',
+    'EE',
+    'LV',
+    'LT',
+    'LU',
+    'MT',
+    'SK',
+    'SI',
+    'HR',
   };
 
   static AppCurrency fromCode(String? code) {

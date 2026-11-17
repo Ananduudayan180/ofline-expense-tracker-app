@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/currency/app_currency.dart';
+import '../../domain/entities/app_currency.dart';
 
 class CurrencyGridItem extends StatelessWidget {
   final AppCurrency currency;

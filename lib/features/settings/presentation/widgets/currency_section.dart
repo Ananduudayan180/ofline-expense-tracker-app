@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/currency/currency_provider.dart';
-import '../../../expenses/presentation/widgets/currency_selection_bottom_sheet.dart';
+import '../providers/currency_provider.dart';
+import 'currency_selection_bottom_sheet.dart';
 
 class CurrencySection extends ConsumerWidget {
   const CurrencySection({super.key});

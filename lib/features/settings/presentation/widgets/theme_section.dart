@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/theme/theme_provider.dart';
+import '../providers/theme_provider.dart';
 
 class ThemeSection extends ConsumerWidget {
   const ThemeSection({super.key});

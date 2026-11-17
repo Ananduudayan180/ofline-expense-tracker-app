@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:expense_tracker/main.dart';
-import 'package:expense_tracker/core/theme/theme_provider.dart';
+import 'package:expense_tracker/features/settings/presentation/providers/theme_provider.dart';
 
 void main() {
   group('Theme Mode Notifier Tests', () {

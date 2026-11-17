@@ -3,9 +3,9 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 
-import '../database/hive_service.dart';
-import '../utils/currency_formatter.dart';
-import 'app_currency.dart';
+import '../../../../core/database/hive_service.dart';
+import '../../../../core/utils/currency_formatter.dart';
+import '../../domain/entities/app_currency.dart';
 
 class CurrencyState {
   final AppCurrency currency;

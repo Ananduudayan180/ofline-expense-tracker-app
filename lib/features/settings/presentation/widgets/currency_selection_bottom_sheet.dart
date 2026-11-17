@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/currency/app_currency.dart';
-import '../../../../core/currency/currency_provider.dart';
+import '../../domain/entities/app_currency.dart';
+import '../providers/currency_provider.dart';
 import 'currency_grid_item.dart';
 import 'currency_search_bar.dart';
 

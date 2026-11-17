@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:expense_tracker/core/currency/app_currency.dart';
-import 'package:expense_tracker/core/currency/currency_provider.dart';
+import 'package:expense_tracker/features/settings/domain/entities/app_currency.dart';
+import 'package:expense_tracker/features/settings/presentation/providers/currency_provider.dart';
 import 'package:expense_tracker/core/utils/currency_formatter.dart';
 
 void main() {

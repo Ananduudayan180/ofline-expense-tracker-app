@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
-import '../../../../core/currency/currency_provider.dart';
+
+import 'package:expense_tracker/features/settings/presentation/providers/currency_provider.dart';
+
 import '../../../../core/utils/currency_formatter.dart';
 import '../../domain/entities/expense.dart';
 import '../providers/expense_list_providers.dart';

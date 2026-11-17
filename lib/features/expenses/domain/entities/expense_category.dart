@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/constants/app_colors.dart';
 
-enum ExpenseCategoryType {
-  food,
-  travel,
-  shopping,
-  bills,
-  other,
-}
+enum ExpenseCategoryType { food, travel, shopping, bills, other }
 
 class ExpenseCategory {
   final ExpenseCategoryType type;
@@ -30,9 +25,7 @@ class ExpenseCategory {
     if (!isDark) return color;
     switch (type) {
       case ExpenseCategoryType.bills:
-        return const Color(0xFF8BAE78);
-      case ExpenseCategoryType.other:
-        return const Color(0xFF7A8073);
+        return const Color(0xFFF3F5EE); // Off-white on dark background
       default:
         return color;
     }

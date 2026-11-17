@@ -32,9 +32,9 @@ class AppColors {
   // Category & Graphic Accents
   static const Color catFood = Color(0xFFC7F464);
   static const Color catBills = Color(0xFF252720);
-  static const Color catShopping = Color(0xFF747965);
-  static const Color catTravel = Color(0xFFB8BDB0);
-  static const Color catOther = Color(0xFFD6D9CE);
+  static const Color catShopping = Color(0xFFFFB74D); // Warm amber
+  static const Color catTravel = Color(0xFF64B5F6); // Sky blue
+  static const Color catOther = Color(0xFFCE93D8); // Soft lavender
 
   // Status & Alerts
   static const Color error = Color(0xFFBA1A1A);
@@ -92,10 +92,10 @@ class AppColors {
     borderSubtle: Color(0xFF2B2F27), // Crisp dark border
     borderStrong: Color(0xFF3F4539),
     catFood: Color(0xFFC7F464),
-    catBills: Color(0xFF8BAE78), // Sage olive for dark visibility
-    catShopping: Color(0xFFB4BC9E),
-    catTravel: Color(0xFF90988A),
-    catOther: Color(0xFF656A60),
+    catBills: Color(0xFFF3F5EE), // Off-white for dark mode visibility
+    catShopping: Color(0xFFFFB74D), // Warm amber — readable on dark
+    catTravel: Color(0xFF64B5F6), // Sky blue — readable on dark
+    catOther: Color(0xFFCE93D8), // Soft lavender
     error: Color(0xFFFFB4AB),
     errorContainer: Color(0xFF93000A),
     success: Color(0xFF81C784),

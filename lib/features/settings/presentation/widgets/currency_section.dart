@@ -88,7 +88,9 @@ class CurrencySection extends ConsumerWidget {
                               'Auto',
                               style: typography.labelSm.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: colors.primary,
+                                color: colors.isDark
+                                    ? colors.primary
+                                    : colors.primaryDark,
                               ),
                             ),
                           ),

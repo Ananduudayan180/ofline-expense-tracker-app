@@ -73,7 +73,7 @@ class _AppInfoTile extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.info_outline_rounded,
-                  color: colors.primary,
+                  color: colors.isDark ? colors.primary : colors.primaryDark,
                   size: 22,
                 ),
               ),

@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../widgets/app_info_modal.dart';
 import '../widgets/currency_section.dart';
+import '../widgets/settings_section_header.dart';
 import '../widgets/theme_section.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -34,29 +36,11 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: 24),
           const CurrencySection(),
           const SizedBox(height: 24),
-          const _SettingsSectionTitle('About Expenso'),
+          const SettingsSectionHeader('About Expenso'),
           const SizedBox(height: 12),
           _AppInfoTile(onTap: () => AppInfoModal.show(context)),
           const SizedBox(height: AppDimens.spaceXl),
         ],
-      ),
-    );
-  }
-}
-
-class _SettingsSectionTitle extends StatelessWidget {
-  final String title;
-  const _SettingsSectionTitle(this.title);
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Text(
-      title,
-      style: context.typography.titleSm.copyWith(
-        fontSize: 18,
-        fontWeight: FontWeight.w700,
-        color: colors.ink,
       ),
     );
   }
@@ -75,17 +59,8 @@ class _AppInfoTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
-        child: Container(
+        child: AppCard(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          decoration: BoxDecoration(
-            color: colors.surfaceCard,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: colors.borderSubtle.withValues(
-                alpha: colors.isDark ? 0.35 : 0.6,
-              ),
-            ),
-          ),
           child: Row(
             children: [
               Container(

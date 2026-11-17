@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../providers/currency_provider.dart';
 import 'currency_selection_bottom_sheet.dart';
+import 'settings_section_header.dart';
 
 class CurrencySection extends ConsumerWidget {
   const CurrencySection({super.key});
@@ -21,14 +23,7 @@ class CurrencySection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Currency & Region',
-          style: typography.titleSm.copyWith(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: colors.ink,
-          ),
-        ),
+        const SettingsSectionHeader('Currency & Region'),
         const SizedBox(height: 12),
         Material(
           color: Colors.transparent,
@@ -38,17 +33,8 @@ class CurrencySection extends ConsumerWidget {
               CurrencySelectionBottomSheet.show(context);
             },
             borderRadius: BorderRadius.circular(22),
-            child: Container(
+            child: AppCard(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-              decoration: BoxDecoration(
-                color: colors.surfaceCard,
-                borderRadius: BorderRadius.circular(22),
-                border: Border.all(
-                  color: colors.borderSubtle.withValues(
-                    alpha: colors.isDark ? 0.35 : 0.6,
-                  ),
-                ),
-              ),
               child: Row(
                 children: [
                   Container(

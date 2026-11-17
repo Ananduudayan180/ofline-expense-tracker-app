@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/widgets/app_card.dart';
 import '../providers/theme_provider.dart';
+import 'settings_section_header.dart';
 
 class ThemeSection extends ConsumerWidget {
   const ThemeSection({super.key});
@@ -19,26 +21,10 @@ class ThemeSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Appearance',
-          style: typography.titleSm.copyWith(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: colors.ink,
-          ),
-        ),
+        const SettingsSectionHeader('Appearance'),
         const SizedBox(height: 12),
-        Container(
+        AppCard(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-          decoration: BoxDecoration(
-            color: colors.surfaceCard,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: colors.borderSubtle.withValues(
-                alpha: colors.isDark ? 0.35 : 0.6,
-              ),
-            ),
-          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

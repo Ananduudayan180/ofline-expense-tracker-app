@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimens.dart';
 import '../../../../core/constants/app_typography.dart';
+import '../../../../core/widgets/app_card.dart';
 
 class AppInfoModal {
   AppInfoModal._();
@@ -77,19 +78,11 @@ class AppInfoModal {
               ],
             ),
             const SizedBox(height: AppDimens.spaceSm),
-            Container(
+            AppCard(
+              borderRadius: 18,
               padding: const EdgeInsets.symmetric(
                 horizontal: AppDimens.spaceMd,
                 vertical: 6,
-              ),
-              decoration: BoxDecoration(
-                color: colors.surfaceCard,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: colors.borderSubtle.withValues(
-                    alpha: colors.isDark ? 0.35 : 0.6,
-                  ),
-                ),
               ),
               child: Column(
                 children: [

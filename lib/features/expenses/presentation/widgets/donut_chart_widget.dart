@@ -89,39 +89,52 @@ class _DonutChartWidgetState extends State<DonutChartWidget>
             },
           ),
           // Center Text
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'SPENT',
-                style: typography.labelSm.copyWith(
-                  letterSpacing: 1.0,
-                  color: colors.textMuted,
-                  fontWeight: FontWeight.w600,
+          widget.totalAmount == 0
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: Text(
+                    'Add your first expense\nto see your breakdown',
+                    textAlign: TextAlign.center,
+                    style: typography.labelSm.copyWith(
+                      color: colors.textMuted,
+                      fontWeight: FontWeight.w600,
+                      height: 1.5,
+                    ),
+                  ),
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'SPENT',
+                      style: typography.labelSm.copyWith(
+                        letterSpacing: 1.0,
+                        color: colors.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      CurrencyFormatter.formatCompact(
+                        widget.totalAmount,
+                        symbol: widget.currencySymbol,
+                      ),
+                      style: typography.headlineMd.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colors.ink,
+                        fontSize: 22,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      widget.periodLabel,
+                      style: typography.labelSm.copyWith(
+                        color: colors.primaryDark,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                CurrencyFormatter.formatCompact(
-                  widget.totalAmount,
-                  symbol: widget.currencySymbol,
-                ),
-                style: typography.headlineMd.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: colors.ink,
-                  fontSize: 22,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                widget.periodLabel,
-                style: typography.labelSm.copyWith(
-                  color: colors.primaryDark,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
         ],
       ),
     );
